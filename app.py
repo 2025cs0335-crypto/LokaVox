@@ -775,3 +775,6 @@ st.markdown("""
     </div>
 </div>
 """, unsafe_allow_html=True)
+
+# This is a test case
+print("LokaVox app loaded successfully - ready to accept complaints!")
