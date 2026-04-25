@@ -1,0 +1,44 @@
+# Flutter
+/build/
+*.dart_tool/
+.dart_tool/
+.packages
+.pub/
+pubspec.lock
+
+# Android
+/android/.gradle/
+/android/app/debug/
+/android/app/profile/
+/android/app/release/
+/android/local.properties
+*.jks
+*.keystore
+
+# iOS
+/ios/Pods/
+/ios/.symlinks/
+/ios/Flutter/Flutter.framework
+/ios/Flutter/Flutter.podspec
+
+# Web
+/web/.dart_tool/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+*.swp
+
+# Env & Secrets
+.env
+*.env
+google-services.json
+GoogleService-Info.plist
+
+# Firebase
+functions/node_modules/
+
+# OS
+.DS_Store
+Thumbs.db

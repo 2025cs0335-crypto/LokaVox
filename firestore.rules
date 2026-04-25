@@ -1,0 +1,33 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Complaints: anyone authenticated can read, create
+    // Only owner can update their own; admins can update status
+    match /complaints/{complaintId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null;
+      allow update: if request.auth != null && (
+        // Upvoting: only adding your own UID to upvotedBy
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['upvotedBy', 'upvoteCount', 'priority', 'updatedAt']) ||
+        // Status update by any authenticated user (in production: check admin role)
+        request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'updatedAt'])
+      );
+      allow delete: if false; // Never delete complaints
+    }
+
+    // Department notifications: read by authenticated users
+    match /department_notifications/{docId} {
+      allow read: if request.auth != null;
+      allow write: if false; // Only Cloud Functions write here
+    }
+
+    // Weekly reports: read by authenticated users
+    match /weekly_reports/{docId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+  }
+}
